@@ -1,0 +1,33 @@
+import { getWeatherIcon } from '../utils/weatherIcons.js';
+import styles from './DailyForecast.module.css';
+
+export default function DailyForecast({ days }) {
+  return (
+    <section aria-labelledby="daily-title">
+      <h2 id="daily-title" className={styles.title}>
+        Daily forecast
+      </h2>
+      <ul className={styles.list}>
+        {days.map((day) => {
+          const icon = getWeatherIcon(day.weatherCode);
+          return (
+            <li key={day.day} className={styles.card}>
+              <h3 className={styles.day}>{day.day}</h3>
+              <img src={icon.src} alt={icon.label} width="60" height="60" className={styles.icon} />
+              <p className={styles.temps}>
+                <span>
+                  <span className="visually-hidden">High </span>
+                  {day.max}°
+                </span>
+                <span className={styles.min}>
+                  <span className="visually-hidden">Low </span>
+                  {day.min}°
+                </span>
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
