@@ -1,12 +1,14 @@
 import { formatPrecipitation, formatTemperature, formatWind } from '../utils/units.js';
 import styles from './WeatherMetrics.module.css';
 
+const PLACEHOLDER = '–';
+
 export default function WeatherMetrics({ current, units }) {
   const metrics = [
-    { label: 'Feels Like', value: formatTemperature(current.feelsLike, units.temperature) },
-    { label: 'Humidity', value: `${current.humidity}%` },
-    { label: 'Wind', value: formatWind(current.wind, units.wind) },
-    { label: 'Precipitation', value: formatPrecipitation(current.precipitation, units.precipitation) },
+    { label: 'Feels Like', format: (c) => formatTemperature(c.feelsLike, units.temperature) },
+    { label: 'Humidity', format: (c) => `${c.humidity}%` },
+    { label: 'Wind', format: (c) => formatWind(c.wind, units.wind) },
+    { label: 'Precipitation', format: (c) => formatPrecipitation(c.precipitation, units.precipitation) },
   ];
 
   return (
@@ -14,7 +16,7 @@ export default function WeatherMetrics({ current, units }) {
       {metrics.map((metric) => (
         <div key={metric.label} className={styles.card}>
           <dt className={styles.label}>{metric.label}</dt>
-          <dd className={styles.value}>{metric.value}</dd>
+          <dd className={styles.value}>{current ? metric.format(current) : PLACEHOLDER}</dd>
         </div>
       ))}
     </dl>

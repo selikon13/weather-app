@@ -2,7 +2,22 @@ import { getWeatherIcon } from '../utils/weatherIcons.js';
 import { formatTemperature } from '../utils/units.js';
 import styles from './CurrentWeather.module.css';
 
-export default function CurrentWeather({ location, date, temperature, weatherCode, temperatureUnit }) {
+export default function CurrentWeather({ isLoading, location, date, temperature, weatherCode, temperatureUnit }) {
+  if (isLoading) {
+    return (
+      <section className={`${styles.card} ${styles.loading}`} aria-label="Current weather">
+        <p className={styles.loader} role="status">
+          <span className={styles.dots} aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+          Loading...
+        </p>
+      </section>
+    );
+  }
+
   const icon = getWeatherIcon(weatherCode);
 
   return (

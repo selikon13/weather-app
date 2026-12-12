@@ -11,6 +11,15 @@ export default function DayPicker({ days, selectedDate, onSelect }) {
     close(true);
   }
 
+  if (!days) {
+    return (
+      <button type="button" className={styles.button} disabled aria-label="Day">
+        –
+        <img src="/assets/images/icon-dropdown.svg" alt="" width="13" height="8" />
+      </button>
+    );
+  }
+
   return (
     <div className={dropdown.root} ref={rootRef}>
       <button type="button" className={styles.button} {...buttonProps}>
