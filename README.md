@@ -1,65 +1,83 @@
-# Weather Now — Frontend Mentor weather app
+# 🌤️ Weather Now
 
-A responsive weather app built with React and the [Open-Meteo API](https://open-meteo.com/). It is a solution to the Weather app challenge on [Frontend Mentor](https://www.frontendmentor.io).
+Project link: https://weather-app-five-delta-77.vercel.app/
 
-![Screenshot of the Weather Now app showing the forecast for Berlin](./screenshots/desktop.jpg)
+## Description
 
-## Links
-
-- Live site: https://weather-app-five-delta-77.vercel.app/
-- Repository: https://github.com/selikon13/weather-app
+A responsive weather app built with React and the free [Open-Meteo API](https://open-meteo.com/). Search for any city, or use your current location, to see the current conditions, a 7-day forecast and an hourly forecast. It is a solution to the Weather app challenge on [Frontend Mentor](https://www.frontendmentor.io).
 
 ## Features
 
-- Search for a city, with suggestions as you type (region and country shown, so you can tell two places with the same name apart)
-- Current conditions: temperature, weather icon, location and local date
-- "Feels like" temperature, humidity, wind speed and precipitation
-- 7-day forecast with daily highs and lows
-- Hourly forecast with a day picker; today starts from the current hour
-- Switch between metric and imperial, all at once or one unit at a time
-- The last city you searched and your units are remembered between visits (Berlin is shown on the first visit)
-- Loading skeleton, "no results" message and an API error screen with a retry button
-- Layouts for mobile, tablet and desktop, from 320px wide upwards
-- Keyboard support for every control: arrow keys in the menus and suggestions, Escape to close, visible focus styles
+1. 🔎 **City search** with suggestions as you type. Region and country are shown, so two places with the same name are easy to tell apart
+2. 📍 **My location**: the crosshair button in the search field shows the weather where you are
+3. 🌡️ **Current weather**: temperature, icon, local date, "feels like", humidity, wind and precipitation
+4. 📅 **7-day forecast** with daily highs and lows
+5. 🕒 **Hourly forecast** with a day picker. For today it shows the next 24 hours, with a label where the next day starts
+6. ⚖️ **Metric and imperial units**: switch everything at once or one unit at a time
+7. 💾 **Remembers your choices**: the last city and your units are saved in `localStorage`. Berlin is shown on the first visit
+8. ⏳ **Loading, "no results" and error states**, with a Retry button if the API is down
+9. 📱 **Fully responsive**, from 320px to large screens
+10. ⌨️ **Keyboard friendly**: arrow keys in menus and suggestions, Escape to close, visible focus styles
 
-## Built with
-
-- [React](https://react.dev/) 19 and [Vite](https://vite.dev/) 8
-- CSS Modules, CSS custom properties, Flexbox and Grid
-- Open-Meteo [forecast](https://open-meteo.com/en/docs) and [geocoding](https://open-meteo.com/en/docs/geocoding-api) APIs (no API key needed)
-
-## Running locally
+## Installation and configuration
 
 Requires Node.js 20.19+ or 22.12+.
 
 ```bash
+git clone https://github.com/selikon13/weather-app.git
+cd weather-app
 npm install
-npm run dev       # start the dev server
-npm run build     # production build in dist/
-npm run preview   # serve the production build
+npm run dev
+```
+
+Then open http://localhost:5173. No API keys are needed.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | start the dev server |
+| `npm run build` | build for production into `dist/` |
+| `npm run preview` | serve the production build locally |
+
+## Screenshots
+
+### Desktop
+
+![Desktop](screenshots/desktop.jpg)
+
+### Mobile
+
+<img src="screenshots/mobile.jpg" alt="Mobile" width="375">
+
+## Technologies
+
+- **React 19** with hooks, built with **Vite 8**
+- **CSS Modules** and CSS custom properties, Flexbox, Grid, fluid sizes with `clamp()`
+- **Open-Meteo** forecast and geocoding APIs
+- **BigDataCloud** reverse geocoding, to turn your coordinates into a city name
+- **Browser APIs**: Geolocation, `localStorage`, `AbortController`, `Intl`
+- Deployed on **Vercel**
+
+## Structure
+
+```
+src/
+  api/          requests to Open-Meteo and BigDataCloud
+  components/   one folder per component: Component.jsx, Component.module.css, index.js
+  hooks/        weather loading, search suggestions, units, dropdown behaviour
+  styles/       global styles and the shared dropdown styles
+  utils/        dates, unit conversion, weather icons, geolocation, storage
+public/assets/  fonts and images
+docs/           the Frontend Mentor designs and style guide
+screenshots/    images for this README
 ```
 
 ## How it works
 
-```
-src/
-├── api/weather.js          Open-Meteo requests; turns responses into the app's data shape
-├── hooks/
-│   ├── useWeather.js       current location, forecast loading, search and retry
-│   ├── useLocationSearch.js  debounced search suggestions
-│   ├── useUnits.js         selected units, saved to localStorage
-│   └── useMenu.js          shared dropdown behaviour (keyboard, outside click)
-├── components/             one component per section, each with its own CSS Module
-└── utils/                  date formatting, unit conversion, icons, storage
-```
-
-Some decisions worth knowing about:
-
-- **Units are converted in the browser.** The forecast is always fetched in metric, and switching units only changes how values are displayed, so there is no extra request.
-- **Times are shown in the city's local time.** The API is called with `timezone=auto`. Its timestamps carry no offset, so they are read as wall-clock times for the selected city.
-- **Requests are cancelled when they are no longer needed.** Searches and forecast requests use `AbortController`, so a slow old response can't replace a newer one.
-- **The dropdowns follow the WAI-ARIA patterns.** The search box is a combobox, and the units and day pickers are menu buttons.
+- **Units are converted in the browser.** The forecast is always loaded in metric, so switching units is instant and doesn't need a new request.
+- **Times are in the city's local time.** The API is called with `timezone=auto`, and its times are shown as they are.
+- **Old requests are cancelled.** Search and forecast requests use `AbortController`, so a slow old response can't replace a newer one.
+- **Accessible dropdowns.** The search box follows the WAI-ARIA combobox pattern, and the units and day pickers follow the menu button pattern.
 
 ## Acknowledgments
 
-Design and assets by [Frontend Mentor](https://www.frontendmentor.io). Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
+Design and assets by [Frontend Mentor](https://www.frontendmentor.io). Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Reverse geocoding by [BigDataCloud](https://www.bigdatacloud.com/).
