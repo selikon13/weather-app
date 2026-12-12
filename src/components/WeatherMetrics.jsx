@@ -1,11 +1,12 @@
+import { formatPrecipitation, formatTemperature, formatWind } from '../utils/units.js';
 import styles from './WeatherMetrics.module.css';
 
 export default function WeatherMetrics({ current, units }) {
   const metrics = [
-    { label: 'Feels Like', value: `${current.feelsLike}°` },
+    { label: 'Feels Like', value: formatTemperature(current.feelsLike, units.temperature) },
     { label: 'Humidity', value: `${current.humidity}%` },
-    { label: 'Wind', value: `${current.wind} ${units.wind}` },
-    { label: 'Precipitation', value: `${current.precipitation} ${units.precipitation}` },
+    { label: 'Wind', value: formatWind(current.wind, units.wind) },
+    { label: 'Precipitation', value: formatPrecipitation(current.precipitation, units.precipitation) },
   ];
 
   return (

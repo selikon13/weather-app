@@ -53,8 +53,9 @@ export async function fetchForecast(location, { signal } = {}) {
 // Times come back in the location's local time without an offset
 // ("2025-08-05T15:00"), so they are parsed as wall-clock times.
 function toWeather(data, location) {
-  const { current, current_units: units, daily, hourly } = data;
+  const { current, daily, hourly } = data;
 
+  // Values stay in metric (°C, km/h, mm) and unrounded; display code converts them.
   return {
     location: {
       ...location,
@@ -62,28 +63,24 @@ function toWeather(data, location) {
     },
     currentTime: current.time,
     current: {
-      temperature: Math.round(current.temperature_2m),
-      feelsLike: Math.round(current.apparent_temperature),
+      temperature: current.temperature_2m,
+      feelsLike: current.apparent_temperature,
       humidity: Math.round(current.relative_humidity_2m),
-      wind: Math.round(current.wind_speed_10m),
-      precipitation: Math.round(current.precipitation * 10) / 10,
+      wind: current.wind_speed_10m,
+      precipitation: current.precipitation,
       weatherCode: current.weather_code,
-    },
-    units: {
-      wind: units.wind_speed_10m,
-      precipitation: units.precipitation,
     },
     daily: daily.time.map((date, i) => ({
       date,
       weatherCode: daily.weather_code[i],
-      max: Math.round(daily.temperature_2m_max[i]),
-      min: Math.round(daily.temperature_2m_min[i]),
+      max: daily.temperature_2m_max[i],
+      min: daily.temperature_2m_min[i],
     })),
     hourly: hourly.time.map((time, i) => ({
       time,
       date: time.slice(0, 10),
       weatherCode: hourly.weather_code[i],
-      temperature: Math.round(hourly.temperature_2m[i]),
+      temperature: hourly.temperature_2m[i],
     })),
   };
 }

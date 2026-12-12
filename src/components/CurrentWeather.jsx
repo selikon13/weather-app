@@ -1,7 +1,8 @@
 import { getWeatherIcon } from '../utils/weatherIcons.js';
+import { formatTemperature } from '../utils/units.js';
 import styles from './CurrentWeather.module.css';
 
-export default function CurrentWeather({ location, date, temperature, weatherCode }) {
+export default function CurrentWeather({ location, date, temperature, weatherCode, temperatureUnit }) {
   const icon = getWeatherIcon(weatherCode);
 
   return (
@@ -12,7 +13,7 @@ export default function CurrentWeather({ location, date, temperature, weatherCod
       </div>
       <div className={styles.reading}>
         <img src={icon.src} alt={icon.label} width="120" height="120" className={styles.icon} />
-        <p className={styles.temperature}>{temperature}°</p>
+        <p className={styles.temperature}>{formatTemperature(temperature, temperatureUnit)}</p>
       </div>
     </section>
   );

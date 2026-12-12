@@ -1,22 +1,39 @@
 const LOCATION_KEY = 'weather-app:location';
+const UNITS_KEY = 'weather-app:units';
 
-export function loadLocation() {
+function read(key) {
   try {
-    const saved = JSON.parse(localStorage.getItem(LOCATION_KEY));
-    if (saved && Number.isFinite(saved.latitude) && Number.isFinite(saved.longitude)) {
-      return saved;
-    }
+    return JSON.parse(localStorage.getItem(key));
   } catch {
-    // Ignore unreadable or blocked storage and fall back to the default.
+    // Unreadable or blocked storage: behave as if nothing was saved.
+    return null;
   }
-  return null;
 }
 
-export function saveLocation(location) {
+function write(key, value) {
   try {
-    const { name, country, latitude, longitude } = location;
-    localStorage.setItem(LOCATION_KEY, JSON.stringify({ name, country, latitude, longitude }));
+    localStorage.setItem(key, JSON.stringify(value));
   } catch {
     // Storage may be full or disabled; the app still works without it.
   }
+}
+
+export function loadLocation() {
+  const saved = read(LOCATION_KEY);
+  return saved && Number.isFinite(saved.latitude) && Number.isFinite(saved.longitude) ? saved : null;
+}
+
+export function saveLocation({ name, country, latitude, longitude }) {
+  write(LOCATION_KEY, { name, country, latitude, longitude });
+}
+
+export function loadUnits(validValues) {
+  const saved = read(UNITS_KEY);
+  if (!saved) return null;
+  const isValid = Object.entries(validValues).every(([key, values]) => values.includes(saved[key]));
+  return isValid ? saved : null;
+}
+
+export function saveUnits(units) {
+  write(UNITS_KEY, units);
 }

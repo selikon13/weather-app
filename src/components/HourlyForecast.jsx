@@ -1,8 +1,10 @@
 import { getWeatherIcon } from '../utils/weatherIcons.js';
-import { formatHour, formatWeekday } from '../utils/format.js';
+import { formatHour } from '../utils/format.js';
+import { formatTemperature } from '../utils/units.js';
+import DayPicker from './DayPicker.jsx';
 import styles from './HourlyForecast.module.css';
 
-export default function HourlyForecast({ hours, days, selectedDate, currentTime }) {
+export default function HourlyForecast({ hours, days, selectedDate, currentTime, onSelectDate, temperatureUnit }) {
   // For today, start from the current hour; other days show all 24 hours.
   const currentHour = `${currentTime.slice(0, 13)}:00`;
   const visibleHours = hours.filter(
@@ -15,11 +17,7 @@ export default function HourlyForecast({ hours, days, selectedDate, currentTime 
         <h2 id="hourly-title" className={styles.title}>
           Hourly forecast
         </h2>
-        {/* Becomes a working day picker in stage 3. */}
-        <button type="button" className={styles.dayButton} aria-haspopup="true" aria-expanded="false">
-          {formatWeekday(selectedDate, 'long')}
-          <img src="/assets/images/icon-dropdown.svg" alt="" width="13" height="8" />
-        </button>
+        <DayPicker days={days} selectedDate={selectedDate} onSelect={onSelectDate} />
       </div>
       <ul className={styles.list}>
         {visibleHours.map((hour) => {
@@ -28,7 +26,7 @@ export default function HourlyForecast({ hours, days, selectedDate, currentTime 
             <li key={hour.time} className={styles.item}>
               <img src={icon.src} alt={icon.label} width="40" height="40" className={styles.icon} />
               <span className={styles.time}>{formatHour(hour.time)}</span>
-              <span className={styles.temp}>{hour.temperature}°</span>
+              <span className={styles.temp}>{formatTemperature(hour.temperature, temperatureUnit)}</span>
             </li>
           );
         })}

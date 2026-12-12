@@ -31,6 +31,7 @@ export function useWeather() {
   const selectLocation = useCallback((place) => {
     saveLocation(place);
     setLocation(place);
+    setSearchStatus('idle');
   }, []);
 
   const search = useCallback(

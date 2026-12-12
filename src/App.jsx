@@ -6,18 +6,20 @@ import WeatherMetrics from './components/WeatherMetrics.jsx';
 import DailyForecast from './components/DailyForecast.jsx';
 import HourlyForecast from './components/HourlyForecast.jsx';
 import { useWeather } from './hooks/useWeather.js';
+import { useUnits } from './hooks/useUnits.js';
 import { formatFullDate } from './utils/format.js';
 import styles from './App.module.css';
 
 export default function App() {
-  const { weather, status, searchStatus, search, retry } = useWeather();
+  const { weather, status, searchStatus, search, selectLocation, retry } = useWeather();
+  const [units, setUnits] = useUnits();
   const [selectedDate, setSelectedDate] = useState(null);
 
   if (status === 'error') {
     // Placeholder; the designed error screen comes in stage 4.
     return (
       <div className={styles.container}>
-        <Header />
+        <Header units={units} onUnitsChange={setUnits} />
         <main className={styles.message}>
           <h1 className={styles.title}>Something went wrong</h1>
           <button type="button" onClick={retry}>
@@ -35,10 +37,10 @@ export default function App() {
 
   return (
     <div className={styles.container}>
-      <Header />
+      <Header units={units} onUnitsChange={setUnits} />
       <main>
         <h1 className={styles.title}>How’s the sky looking today?</h1>
-        <SearchBar onSearch={search} isSearching={searchStatus === 'searching'} />
+        <SearchBar onSearch={search} onSelect={selectLocation} isSearching={searchStatus === 'searching'} />
 
         {searchStatus === 'not-found' && <p className={styles.message}>No search result found!</p>}
 
@@ -50,9 +52,10 @@ export default function App() {
                 date={formatFullDate(weather.currentTime)}
                 temperature={weather.current.temperature}
                 weatherCode={weather.current.weatherCode}
+                temperatureUnit={units.temperature}
               />
-              <WeatherMetrics current={weather.current} units={weather.units} />
-              <DailyForecast days={weather.daily} />
+              <WeatherMetrics current={weather.current} units={units} />
+              <DailyForecast days={weather.daily} temperatureUnit={units.temperature} />
             </div>
             <HourlyForecast
               hours={weather.hourly}
@@ -60,6 +63,7 @@ export default function App() {
               selectedDate={activeDate}
               currentTime={weather.currentTime}
               onSelectDate={setSelectedDate}
+              temperatureUnit={units.temperature}
             />
           </div>
         ) : (

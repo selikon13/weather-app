@@ -1,0 +1,59 @@
+/* Shared look for the units menu, day picker and search suggestions. */
+.root {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 214px;
+  padding: 6px 8px;
+  border: 1px solid var(--neutral-600);
+  border-radius: var(--radius-md);
+  background-color: var(--neutral-800);
+  box-shadow: 0 8px 16px hsla(243, 96%, 9%, 0.32);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.item:hover,
+.item[aria-checked='true'],
+.item[aria-selected='true'] {
+  background-color: var(--neutral-700);
+}
+
+.item:focus-visible {
+  outline: none;
+  border-color: var(--neutral-0);
+}
+
+.groupLabel {
+  padding: 6px 8px 2px;
+  color: var(--neutral-300);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.divider {
+  height: 1px;
+  margin: 2px 0;
+  border: none;
+  background-color: var(--neutral-600);
+}

@@ -1,11 +1,60 @@
 import { useState } from 'react';
+import { useLocationSearch } from '../hooks/useLocationSearch.js';
 import styles from './SearchBar.module.css';
 
-export default function SearchBar({ onSearch, isSearching }) {
+const LIST_ID = 'city-suggestions';
+const optionId = (index) => `city-option-${index}`;
+
+export default function SearchBar({ onSearch, onSelect, isSearching }) {
   const [query, setQuery] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const { results, status } = useLocationSearch(query);
+
+  const showProgress = isOpen && status === 'loading';
+  const showResults = isOpen && status === 'done' && results.length > 0;
+  const isExpanded = showProgress || showResults;
+
+  function choose(place) {
+    onSelect(place);
+    setQuery('');
+    setIsOpen(false);
+    setActiveIndex(-1);
+  }
+
+  function handleChange(event) {
+    setQuery(event.target.value);
+    setIsOpen(true);
+    setActiveIndex(-1);
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === 'Escape') {
+      setIsOpen(false);
+      setActiveIndex(-1);
+      return;
+    }
+    if (!showResults) return;
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setActiveIndex((index) => (index + 1) % results.length);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setActiveIndex((index) => (index <= 0 ? results.length - 1 : index - 1));
+    } else if (event.key === 'Enter' && activeIndex >= 0) {
+      event.preventDefault();
+      choose(results[activeIndex]);
+    }
+  }
 
   function handleSubmit(event) {
     event.preventDefault();
+    if (showResults && activeIndex >= 0) {
+      choose(results[activeIndex]);
+      return;
+    }
+    setIsOpen(false);
     onSearch(query);
   }
 
@@ -18,14 +67,53 @@ export default function SearchBar({ onSearch, isSearching }) {
         <img src="/assets/images/icon-search.svg" alt="" width="21" height="21" className={styles.icon} />
         <input
           id="city-search"
-          type="search"
+          type="text"
           name="city"
           placeholder="Search for a place..."
           autoComplete="off"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={isExpanded}
+          aria-controls={LIST_ID}
+          aria-activedescendant={showResults && activeIndex >= 0 ? optionId(activeIndex) : undefined}
           className={styles.input}
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={handleChange}
+          onKeyDown={handleKeyDown}
+          onFocus={() => setIsOpen(true)}
+          onBlur={() => setIsOpen(false)}
         />
+
+        {showProgress && (
+          <div className={styles.dropdown}>
+            <p className={styles.progress} role="status">
+              <img src="/assets/images/icon-loading.svg" alt="" width="16" height="16" className={styles.spinner} />
+              Search in progress
+            </p>
+          </div>
+        )}
+
+        <ul id={LIST_ID} role="listbox" aria-label="Suggested places" className={styles.dropdown} hidden={!showResults}>
+          {showResults &&
+            results.map((place, index) => (
+              <li
+                key={place.id}
+                id={optionId(index)}
+                role="option"
+                aria-selected={index === activeIndex}
+                className={styles.option}
+                // Keep focus in the input so onBlur doesn't close the list before the click lands.
+                onMouseDown={(event) => event.preventDefault()}
+                onMouseEnter={() => setActiveIndex(index)}
+                onClick={() => choose(place)}
+              >
+                {place.name}
+                <span className={styles.region}>
+                  {[place.region, place.country].filter((part) => part && part !== place.name).join(', ')}
+                </span>
+              </li>
+            ))}
+        </ul>
       </div>
       <button type="submit" className={styles.button} disabled={isSearching}>
         Search

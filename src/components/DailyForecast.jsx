@@ -1,8 +1,9 @@
 import { getWeatherIcon } from '../utils/weatherIcons.js';
 import { formatWeekday } from '../utils/format.js';
+import { formatTemperature } from '../utils/units.js';
 import styles from './DailyForecast.module.css';
 
-export default function DailyForecast({ days }) {
+export default function DailyForecast({ days, temperatureUnit }) {
   return (
     <section aria-labelledby="daily-title">
       <h2 id="daily-title" className={styles.title}>
@@ -18,11 +19,11 @@ export default function DailyForecast({ days }) {
               <p className={styles.temps}>
                 <span>
                   <span className="visually-hidden">High </span>
-                  {day.max}°
+                  {formatTemperature(day.max, temperatureUnit)}
                 </span>
                 <span className={styles.min}>
                   <span className="visually-hidden">Low </span>
-                  {day.min}°
+                  {formatTemperature(day.min, temperatureUnit)}
                 </span>
               </p>
             </li>
