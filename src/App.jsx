@@ -11,8 +11,13 @@ import { useUnits } from './hooks/useUnits.js';
 import { formatFullDate } from './utils/format.js';
 import styles from './App.module.css';
 
+const LOCATE_ERRORS = {
+  denied: 'Location access is blocked. Allow it in your browser or search for a city.',
+  unavailable: 'We couldn’t find your location. Try again or search for a city.',
+};
+
 export default function App() {
-  const { weather, status, searchStatus, search, selectLocation, retry } = useWeather();
+  const { weather, status, searchStatus, locateStatus, search, selectLocation, locate, retry } = useWeather();
   const [units, setUnits] = useUnits();
   const [selectedDate, setSelectedDate] = useState(null);
 
@@ -31,7 +36,19 @@ export default function App() {
         ) : (
           <>
             <h1 className={styles.title}>How’s the sky looking today?</h1>
-            <SearchBar onSearch={search} onSelect={selectLocation} isSearching={searchStatus === 'searching'} />
+            <SearchBar
+              onSearch={search}
+              onSelect={selectLocation}
+              onLocate={locate}
+              isSearching={searchStatus === 'searching'}
+              isLocating={locateStatus === 'locating'}
+            />
+
+            {LOCATE_ERRORS[locateStatus] && (
+              <p className={styles.notice} role="alert">
+                {LOCATE_ERRORS[locateStatus]}
+              </p>
+            )}
 
             {searchStatus === 'not-found' ? (
               <p className={styles.noResults} role="status">

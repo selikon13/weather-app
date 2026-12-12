@@ -21,7 +21,7 @@
 .input {
   width: 100%;
   min-height: 56px;
-  padding: 16px 24px 16px 60px;
+  padding: 16px 64px 16px 60px;
   border: none;
   border-radius: var(--radius-md);
   background-color: var(--neutral-800);
@@ -39,6 +39,35 @@
 .input:focus-visible {
   outline: 2px solid var(--neutral-0);
   outline-offset: 3px;
+}
+
+.locate {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--neutral-200);
+  transform: translateY(-50%);
+}
+
+.locate:hover:not(:disabled) {
+  background-color: var(--neutral-600);
+  color: var(--neutral-0);
+}
+
+.locate:focus-visible {
+  outline: 2px solid var(--neutral-0);
+  outline-offset: 0;
+}
+
+.locate:disabled {
+  cursor: progress;
 }
 
 .button {

@@ -5,7 +5,17 @@ import styles from './SearchBar.module.css';
 const LIST_ID = 'city-suggestions';
 const optionId = (index) => `city-option-${index}`;
 
-export default function SearchBar({ onSearch, onSelect, isSearching }) {
+function LocationIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="7" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+      <path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export default function SearchBar({ onSearch, onSelect, onLocate, isSearching, isLocating }) {
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -83,6 +93,21 @@ export default function SearchBar({ onSearch, onSelect, isSearching }) {
           onFocus={() => setIsOpen(true)}
           onBlur={() => setIsOpen(false)}
         />
+
+        <button
+          type="button"
+          className={styles.locate}
+          onClick={onLocate}
+          disabled={isLocating}
+          aria-label={isLocating ? 'Finding your location' : 'Use my current location'}
+          title="Use my current location"
+        >
+          {isLocating ? (
+            <img src="/assets/images/icon-loading.svg" alt="" width="16" height="16" className={styles.spinner} />
+          ) : (
+            <LocationIcon />
+          )}
+        </button>
 
         {showProgress && (
           <div className={styles.dropdown}>
