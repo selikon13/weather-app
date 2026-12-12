@@ -30,7 +30,7 @@ A responsive weather app built with React and the [Open-Meteo API](https://open-
 
 ## Running locally
 
-Requires Node.js 20.19 or newer (or 22.12+).
+Requires Node.js 20.19+ or 22.12+.
 
 ```bash
 npm install

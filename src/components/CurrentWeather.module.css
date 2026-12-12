@@ -29,12 +29,12 @@
 }
 
 .icon {
-  width: 120px;
-  height: 120px;
+  width: clamp(80px, 25vw, 120px);
+  height: auto;
 }
 
 .temperature {
-  font-size: 6rem;
+  font-size: clamp(4rem, 22vw, 6rem);
   font-weight: 600;
   font-style: italic;
   line-height: 1;

@@ -57,7 +57,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .panel {
     max-height: 693px;
   }
