@@ -1,22 +1,26 @@
+import { Fragment } from 'react';
 import { getWeatherIcon } from '../../utils/weatherIcons.js';
-import { formatHour } from '../../utils/format.js';
+import { formatHour, formatWeekday } from '../../utils/format.js';
 import { formatTemperature } from '../../utils/units.js';
 import DayPicker from '../DayPicker';
 import styles from './HourlyForecast.module.css';
 
 const SKELETON_HOURS = 8;
+const UPCOMING_HOURS = 24;
+
+// Today shows the next 24 hours (running into tomorrow); other days show their own 24 hours.
+function getVisibleHours(hours, days, selectedDate, currentTime) {
+  if (selectedDate === days[0].date) {
+    const currentHour = `${currentTime.slice(0, 13)}:00`;
+    return hours.filter((hour) => hour.time >= currentHour).slice(0, UPCOMING_HOURS);
+  }
+  return hours.filter((hour) => hour.date === selectedDate);
+}
 
 export default function HourlyForecast({ hours, days, selectedDate, currentTime, onSelectDate, temperatureUnit }) {
   const isLoading = !hours;
 
-  // For today, start from the current hour; other days show all 24 hours.
-  const visibleHours = isLoading
-    ? []
-    : hours.filter(
-        (hour) =>
-          hour.date === selectedDate &&
-          (selectedDate !== days[0].date || hour.time >= `${currentTime.slice(0, 13)}:00`),
-      );
+  const visibleHours = isLoading ? [] : getVisibleHours(hours, days, selectedDate, currentTime);
 
   return (
     <section className={styles.panel} aria-labelledby="hourly-title">
@@ -34,14 +38,18 @@ export default function HourlyForecast({ hours, days, selectedDate, currentTime,
         </ul>
       ) : (
         <ul className={styles.list}>
-          {visibleHours.map((hour) => {
+          {visibleHours.map((hour, index) => {
             const icon = getWeatherIcon(hour.weatherCode);
+            const startsNewDay = index > 0 && hour.date !== visibleHours[index - 1].date;
             return (
-              <li key={hour.time} className={styles.item}>
-                <img src={icon.src} alt={icon.label} width="40" height="40" className={styles.icon} />
-                <span className={styles.time}>{formatHour(hour.time)}</span>
-                <span className={styles.temp}>{formatTemperature(hour.temperature, temperatureUnit)}</span>
-              </li>
+              <Fragment key={hour.time}>
+                {startsNewDay && <li className={styles.dayDivider}>{formatWeekday(hour.date, 'long')}</li>}
+                <li className={styles.item}>
+                  <img src={icon.src} alt={icon.label} width="40" height="40" className={styles.icon} />
+                  <span className={styles.time}>{formatHour(hour.time)}</span>
+                  <span className={styles.temp}>{formatTemperature(hour.temperature, temperatureUnit)}</span>
+                </li>
+              </Fragment>
             );
           })}
         </ul>

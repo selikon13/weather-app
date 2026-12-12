@@ -68,3 +68,19 @@
     scrollbar-color: var(--neutral-600) transparent;
   }
 }
+
+.dayDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--neutral-300);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.dayDivider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--neutral-600);
+}
