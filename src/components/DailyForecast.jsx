@@ -1,4 +1,5 @@
 import { getWeatherIcon } from '../utils/weatherIcons.js';
+import { formatWeekday } from '../utils/format.js';
 import styles from './DailyForecast.module.css';
 
 export default function DailyForecast({ days }) {
@@ -11,8 +12,8 @@ export default function DailyForecast({ days }) {
         {days.map((day) => {
           const icon = getWeatherIcon(day.weatherCode);
           return (
-            <li key={day.day} className={styles.card}>
-              <h3 className={styles.day}>{day.day}</h3>
+            <li key={day.date} className={styles.card}>
+              <h3 className={styles.day}>{formatWeekday(day.date)}</h3>
               <img src={icon.src} alt={icon.label} width="60" height="60" className={styles.icon} />
               <p className={styles.temps}>
                 <span>

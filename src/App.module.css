@@ -52,3 +52,11 @@
     margin-top: 48px;
   }
 }
+
+.message {
+  margin-top: 48px;
+  color: var(--neutral-200);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+}

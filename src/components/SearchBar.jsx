@@ -1,8 +1,16 @@
+import { useState } from 'react';
 import styles from './SearchBar.module.css';
 
-export default function SearchBar() {
+export default function SearchBar({ onSearch, isSearching }) {
+  const [query, setQuery] = useState('');
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    onSearch(query);
+  }
+
   return (
-    <form className={styles.form} role="search" onSubmit={(event) => event.preventDefault()}>
+    <form className={styles.form} role="search" onSubmit={handleSubmit}>
       <label htmlFor="city-search" className="visually-hidden">
         Search for a place
       </label>
@@ -15,9 +23,11 @@ export default function SearchBar() {
           placeholder="Search for a place..."
           autoComplete="off"
           className={styles.input}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
         />
       </div>
-      <button type="submit" className={styles.button}>
+      <button type="submit" className={styles.button} disabled={isSearching}>
         Search
       </button>
     </form>
