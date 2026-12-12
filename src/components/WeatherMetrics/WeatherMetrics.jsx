@@ -1,4 +1,4 @@
-import { formatPrecipitation, formatTemperature, formatWind } from '../utils/units.js';
+import { formatPrecipitation, formatTemperature, formatWind } from '../../utils/units.js';
 import styles from './WeatherMetrics.module.css';
 
 const PLACEHOLDER = '–';

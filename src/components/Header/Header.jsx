@@ -1,4 +1,4 @@
-import UnitsMenu from './UnitsMenu.jsx';
+import UnitsMenu from '../UnitsMenu';
 import styles from './Header.module.css';
 
 export default function Header({ units, onUnitsChange }) {

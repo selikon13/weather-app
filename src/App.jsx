@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import Header from './components/Header.jsx';
-import SearchBar from './components/SearchBar.jsx';
-import CurrentWeather from './components/CurrentWeather.jsx';
-import WeatherMetrics from './components/WeatherMetrics.jsx';
-import DailyForecast from './components/DailyForecast.jsx';
-import HourlyForecast from './components/HourlyForecast.jsx';
-import ErrorState from './components/ErrorState.jsx';
+import Header from './components/Header';
+import SearchBar from './components/SearchBar';
+import CurrentWeather from './components/CurrentWeather';
+import WeatherMetrics from './components/WeatherMetrics';
+import DailyForecast from './components/DailyForecast';
+import HourlyForecast from './components/HourlyForecast';
+import ErrorState from './components/ErrorState';
 import { useWeather } from './hooks/useWeather.js';
 import { useUnits } from './hooks/useUnits.js';
 import { formatFullDate } from './utils/format.js';

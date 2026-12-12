@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLocationSearch } from '../hooks/useLocationSearch.js';
+import { useLocationSearch } from '../../hooks/useLocationSearch.js';
 import styles from './SearchBar.module.css';
 
 const LIST_ID = 'city-suggestions';

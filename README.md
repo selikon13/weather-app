@@ -2,7 +2,7 @@
 
 A responsive weather app built with React and the [Open-Meteo API](https://open-meteo.com/). It is a solution to the Weather app challenge on [Frontend Mentor](https://www.frontendmentor.io).
 
-![Screenshot of the Weather Now app showing the forecast for Berlin](./screenshot.jpg)
+![Screenshot of the Weather Now app showing the forecast for Berlin](./screenshots/desktop.jpg)
 
 ## Links
 

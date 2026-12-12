@@ -1,5 +1,5 @@
-import { getWeatherIcon } from '../utils/weatherIcons.js';
-import { formatTemperature } from '../utils/units.js';
+import { getWeatherIcon } from '../../utils/weatherIcons.js';
+import { formatTemperature } from '../../utils/units.js';
 import styles from './CurrentWeather.module.css';
 
 export default function CurrentWeather({ isLoading, location, date, temperature, weatherCode, temperatureUnit }) {

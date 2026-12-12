@@ -1,6 +1,6 @@
-import { useMenu } from '../hooks/useMenu.js';
-import { IMPERIAL, METRIC, UNIT_OPTIONS, isSystem } from '../utils/units.js';
-import dropdown from './Dropdown.module.css';
+import { useMenu } from '../../hooks/useMenu.js';
+import { IMPERIAL, METRIC, UNIT_OPTIONS, isSystem } from '../../utils/units.js';
+import dropdown from '../../styles/dropdown.module.css';
 import styles from './UnitsMenu.module.css';
 
 export default function UnitsMenu({ units, onChange }) {

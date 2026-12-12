@@ -1,6 +1,6 @@
-import { getWeatherIcon } from '../utils/weatherIcons.js';
-import { formatWeekday } from '../utils/format.js';
-import { formatTemperature } from '../utils/units.js';
+import { getWeatherIcon } from '../../utils/weatherIcons.js';
+import { formatWeekday } from '../../utils/format.js';
+import { formatTemperature } from '../../utils/units.js';
 import styles from './DailyForecast.module.css';
 
 const SKELETON_DAYS = 7;

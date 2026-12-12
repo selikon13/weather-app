@@ -1,7 +1,7 @@
-import { getWeatherIcon } from '../utils/weatherIcons.js';
-import { formatHour } from '../utils/format.js';
-import { formatTemperature } from '../utils/units.js';
-import DayPicker from './DayPicker.jsx';
+import { getWeatherIcon } from '../../utils/weatherIcons.js';
+import { formatHour } from '../../utils/format.js';
+import { formatTemperature } from '../../utils/units.js';
+import DayPicker from '../DayPicker';
 import styles from './HourlyForecast.module.css';
 
 const SKELETON_HOURS = 8;

@@ -1,6 +1,6 @@
-import { useMenu } from '../hooks/useMenu.js';
-import { formatWeekday } from '../utils/format.js';
-import dropdown from './Dropdown.module.css';
+import { useMenu } from '../../hooks/useMenu.js';
+import { formatWeekday } from '../../utils/format.js';
+import dropdown from '../../styles/dropdown.module.css';
 import styles from './DayPicker.module.css';
 
 export default function DayPicker({ days, selectedDate, onSelect }) {
