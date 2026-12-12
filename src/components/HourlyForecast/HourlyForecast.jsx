@@ -37,7 +37,8 @@ export default function HourlyForecast({ hours, days, selectedDate, currentTime,
           ))}
         </ul>
       ) : (
-        <ul className={styles.list}>
+        // Focusable so keyboard users can scroll the list.
+        <ul className={styles.list} tabIndex={0} aria-label="Hourly temperatures">
           {visibleHours.map((hour, index) => {
             const icon = getWeatherIcon(hour.weatherCode);
             const startsNewDay = index > 0 && hour.date !== visibleHours[index - 1].date;

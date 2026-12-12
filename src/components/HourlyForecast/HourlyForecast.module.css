@@ -22,6 +22,17 @@
 .list {
   display: grid;
   gap: 16px;
+  /* About eight rows; the rest scrolls inside the panel, as in the design. */
+  max-height: 604px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--neutral-600) transparent;
+}
+
+.list:focus-visible {
+  outline: 2px solid var(--neutral-0);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .item {
@@ -63,9 +74,7 @@
   }
 
   .list {
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--neutral-600) transparent;
+    max-height: none;
   }
 }
 
