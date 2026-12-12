@@ -1,105 +1,65 @@
-# Frontend Mentor - Weather app
+# Weather Now — Frontend Mentor weather app
 
-![Design preview for the Weather app coding challenge](./preview.jpg)
+A responsive weather app built with React and the [Open-Meteo API](https://open-meteo.com/). It is a solution to the Weather app challenge on [Frontend Mentor](https://www.frontendmentor.io).
 
-## Welcome! 👋
+![Screenshot of the Weather Now app showing the forecast for Berlin](./screenshot.jpg)
 
-Thanks for checking out this coding challenge.
+## Links
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+- Live site: https://weather-app-five-delta-77.vercel.app/
+- Repository: https://github.com/selikon13/weather-app
 
-**To do this challenge, you need a good understanding of HTML, CSS, and JavaScript.**
+## Features
 
-## The challenge
+- Search for a city, with suggestions as you type (region and country shown, so you can tell two places with the same name apart)
+- Current conditions: temperature, weather icon, location and local date
+- "Feels like" temperature, humidity, wind speed and precipitation
+- 7-day forecast with daily highs and lows
+- Hourly forecast with a day picker; today starts from the current hour
+- Switch between metric and imperial, all at once or one unit at a time
+- The last city you searched and your units are remembered between visits (Berlin is shown on the first visit)
+- Loading skeleton, "no results" message and an API error screen with a retry button
+- Layouts for mobile, tablet and desktop, from 320px wide upwards
+- Keyboard support for every control: arrow keys in the menus and suggestions, Escape to close, visible focus styles
 
-Build a weather app using the [Open-Meteo API](https://open-meteo.com/) and get it looking as close to the design as possible.
+## Built with
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+- [React](https://react.dev/) 19 and [Vite](https://vite.dev/) 8
+- CSS Modules, CSS custom properties, Flexbox and Grid
+- Open-Meteo [forecast](https://open-meteo.com/en/docs) and [geocoding](https://open-meteo.com/en/docs/geocoding-api) APIs (no API key needed)
 
-Your users should be able to:
+## Running locally
 
-- Search for weather information by entering a location in the search bar
-- View current weather conditions including temperature, weather icon, and location details
-- See additional weather metrics like "feels like" temperature, humidity percentage, wind speed, and precipitation amounts
-- Browse a 7-day weather forecast with daily high/low temperatures and weather icons
-- View an hourly forecast showing temperature changes throughout the day
-- Switch between different days of the week using the day selector in the hourly forecast section
-- Toggle between Imperial and Metric measurement units via the units dropdown
-- View the optimal layout for the interface depending on their device's screen size
-- See hover and focus states for all interactive elements on the page
+Requires Node.js 20.19 or newer (or 22.12+).
 
-## Getting started
+```bash
+npm install
+npm run dev       # start the dev server
+npm run build     # production build in dist/
+npm run preview   # serve the production build
+```
 
-### What's included
+## How it works
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design.
+```
+src/
+├── api/weather.js          Open-Meteo requests; turns responses into the app's data shape
+├── hooks/
+│   ├── useWeather.js       current location, forecast loading, search and retry
+│   ├── useLocationSearch.js  debounced search suggestions
+│   ├── useUnits.js         selected units, saved to localStorage
+│   └── useMenu.js          shared dropdown behaviour (keyboard, outside click)
+├── components/             one component per section, each with its own CSS Module
+└── utils/                  date formatting, unit conversion, icons, storage
+```
 
-**In your download:**
-- Mobile and desktop designs (JPG format)
-- All required assets in the `/assets` folder
-- Variable and static font files (or link to Google Fonts)
-- `style-guide.md` with colors, fonts, and other design specs
+Some decisions worth knowing about:
 
-**Want more accurate builds?** The designs are in JPG static format, which means you'll need to use your best judgment for styles such as `font-size`, `padding`, and `margin`. If you'd like the Figma design file to help build a more accurate solution faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+- **Units are converted in the browser.** The forecast is always fetched in metric, and switching units only changes how values are displayed, so there is no extra request.
+- **Times are shown in the city's local time.** The API is called with `timezone=auto`. Its timestamps carry no offset, so they are read as wall-clock times for the selected city.
+- **Requests are cancelled when they are no longer needed.** Searches and forecast requests use `AbortController`, so a slow old response can't replace a newer one.
+- **The dropdowns follow the WAI-ARIA patterns.** The search box is a combobox, and the units and day pickers are menu buttons.
 
-### API setup
+## Acknowledgments
 
-This project uses the [Open-Meteo API](https://open-meteo.com/) to fetch weather data.
-
-**Good news:** Open-Meteo is completely free and doesn't require an API key! You can start making requests right away.
-
-- **API Documentation:** [https://open-meteo.com/en/docs](https://open-meteo.com/en/docs)
-- **No rate limits** for reasonable personal use
-- Example endpoint: `https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true`
-
-Check their documentation for all available weather parameters and location search capabilities.
-
-## Building your project
-
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
-
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
-
-### Want some support on the challenge?
-
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
-
-## Deploying your project
-
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
-
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
-
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
-
-## Submitting your solution
-
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
-
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
-
-**We strongly recommend overwriting this `README.md` with a custom one.** We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code. The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings.
-
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Submit it on the platform and share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community)
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-**This challenge is completely free. Please share it with anyone who will find it useful for practice.**
-
-**Have fun building!** 🚀
+Design and assets by [Frontend Mentor](https://www.frontendmentor.io). Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
