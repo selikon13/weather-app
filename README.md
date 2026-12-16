@@ -77,7 +77,3 @@ screenshots/    images for this README
 - **Times are in the city's local time.** The API is called with `timezone=auto`, and its times are shown as they are.
 - **Old requests are cancelled.** Search and forecast requests use `AbortController`, so a slow old response can't replace a newer one.
 - **Accessible dropdowns.** The search box follows the WAI-ARIA combobox pattern, and the units and day pickers follow the menu button pattern.
-
-## Acknowledgments
-
-Design and assets by [Frontend Mentor](https://www.frontendmentor.io). Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Reverse geocoding by [BigDataCloud](https://www.bigdatacloud.com/).
