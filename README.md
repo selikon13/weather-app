@@ -8,16 +8,16 @@ A responsive weather app built with React and the free [Open-Meteo API](https://
 
 ## Features
 
-1. 🔎 **City search** with suggestions as you type. Region and country are shown, so two places with the same name are easy to tell apart
-2. 📍 **My location**: the crosshair button in the search field shows the weather where you are
-3. 🌡️ **Current weather**: temperature, icon, local date, "feels like", humidity, wind and precipitation
-4. 📅 **7-day forecast** with daily highs and lows
-5. 🕒 **Hourly forecast** with a day picker. For today it shows the next 24 hours, with a label where the next day starts
-6. ⚖️ **Metric and imperial units**: switch everything at once or one unit at a time
-7. 💾 **Remembers your choices**: the last city and your units are saved in `localStorage`. Berlin is shown on the first visit
-8. ⏳ **Loading, "no results" and error states**, with a Retry button if the API is down
-9. 📱 **Fully responsive**, from 320px to large screens
-10. ⌨️ **Keyboard friendly**: arrow keys in menus and suggestions, Escape to close, visible focus styles
+1. **City search** with suggestions as you type. Region and country are shown, so two places with the same name are easy to tell apart
+2. **My location**: the crosshair button in the search field shows the weather where you are
+3. **Current weather**: temperature, icon, local date, "feels like", humidity, wind and precipitation
+4. **7-day forecast** with daily highs and lows
+5. **Hourly forecast** with a day picker. For today it shows the next 24 hours, with a label where the next day starts
+6. **Metric and imperial units**: switch everything at once or one unit at a time
+7. **Remembers your choices**: the last city and your units are saved in `localStorage`. Berlin is shown on the first visit
+8. **Loading, "no results" and error states**, with a Retry button if the API is down
+9. **Fully responsive**, from 320px to large screens
+10.**Keyboard friendly**: arrow keys in menus and suggestions, Escape to close, visible focus styles
 
 ## Installation and configuration
 
