@@ -67,3 +67,24 @@
   font-size: 1rem;
   text-align: center;
 }
+
+.footer {
+  margin-top: 48px;
+  color: var(--neutral-300);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.footer a {
+  color: inherit;
+  border-radius: 4px;
+}
+
+.footer a:hover {
+  color: var(--neutral-0);
+}
+
+.footer a:focus-visible {
+  outline: 2px solid var(--neutral-0);
+  outline-offset: 3px;
+}

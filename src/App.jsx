@@ -79,6 +79,17 @@ export default function App() {
           </>
         )}
       </main>
+      <footer className={styles.footer}>
+        Weather data by{' '}
+        <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">
+          Open-Meteo
+        </a>{' '}
+        (
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+          CC BY 4.0
+        </a>
+        )
+      </footer>
     </div>
   );
 }
