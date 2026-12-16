@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-// Shared behaviour for the units and day dropdowns (WAI-ARIA menu button pattern):
-// opens from a button, closes on outside click / Escape / Tab, arrow keys move focus.
 export function useMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef(null);

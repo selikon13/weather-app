@@ -1,4 +1,3 @@
-// Parses "2025-08-05" or "2025-08-05T15:00" as a local wall-clock time.
 function toDate(value) {
   return new Date(value.length === 10 ? `${value}T00:00` : value);
 }

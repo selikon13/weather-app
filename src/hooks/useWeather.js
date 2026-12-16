@@ -4,9 +4,6 @@ import { reverseGeocode } from '../api/reverseGeocode.js';
 import { getCurrentPosition } from '../utils/geolocation.js';
 import { loadLocation, saveLocation } from '../utils/storage.js';
 
-// status: 'loading' | 'success' | 'error'
-// searchStatus: 'idle' | 'searching' | 'not-found'
-// locateStatus: 'idle' | 'locating' | 'denied' | 'unavailable'
 export function useWeather() {
   const [location, setLocation] = useState(() => loadLocation() ?? DEFAULT_LOCATION);
   const [weather, setWeather] = useState(null);
@@ -78,15 +75,12 @@ export function useWeather() {
       return;
     }
 
-    // The forecast only needs coordinates, so a failed name lookup isn't an error.
-    // One retry covers brief network hiccups.
     let place = null;
     for (let attempt = 0; attempt < 2; attempt += 1) {
       try {
         place = await reverseGeocode(coords);
         break;
       } catch {
-        // Try again, then fall through to the generic label.
       }
     }
     selectLocation({ name: 'My location', country: '', ...place, ...coords });

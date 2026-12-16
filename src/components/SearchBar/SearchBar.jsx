@@ -127,7 +127,6 @@ export default function SearchBar({ onSearch, onSelect, onLocate, isSearching, i
                 role="option"
                 aria-selected={index === activeIndex}
                 className={styles.option}
-                // Keep focus in the input so onBlur doesn't close the list before the click lands.
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => choose(place)}

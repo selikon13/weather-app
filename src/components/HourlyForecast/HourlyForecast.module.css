@@ -22,7 +22,6 @@
 .list {
   display: grid;
   gap: 16px;
-  /* About eight rows; the rest scrolls inside the panel, as in the design. */
   max-height: 604px;
   overflow-y: auto;
   scrollbar-width: thin;

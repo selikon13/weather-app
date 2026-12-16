@@ -1,4 +1,3 @@
-// Maps WMO weather codes (used by Open-Meteo) to icons and descriptions.
 const ICONS = {
   sunny: { src: '/assets/images/icon-sunny.webp', label: 'Clear sky' },
   partlyCloudy: { src: '/assets/images/icon-partly-cloudy.webp', label: 'Partly cloudy' },

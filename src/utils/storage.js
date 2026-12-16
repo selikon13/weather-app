@@ -5,7 +5,6 @@ function read(key) {
   try {
     return JSON.parse(localStorage.getItem(key));
   } catch {
-    // Unreadable or blocked storage: behave as if nothing was saved.
     return null;
   }
 }
@@ -14,7 +13,6 @@ function write(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Storage may be full or disabled; the app still works without it.
   }
 }
 

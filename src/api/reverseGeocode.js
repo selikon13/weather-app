@@ -1,7 +1,5 @@
 const REVERSE_GEOCODING_URL = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
 
-// BigDataCloud returns official country names ("Russian Federation"),
-// so the short English name is taken from the country code instead.
 const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 
 function countryName(code, fallback) {
@@ -12,7 +10,6 @@ function countryName(code, fallback) {
   }
 }
 
-// Turns coordinates into { name, country }. Returns null when the place has no name.
 export async function reverseGeocode({ latitude, longitude }, { signal } = {}) {
   const params = new URLSearchParams({
     latitude: String(latitude),

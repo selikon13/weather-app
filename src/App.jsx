@@ -21,10 +21,8 @@ export default function App() {
   const [units, setUnits] = useUnits();
   const [selectedDate, setSelectedDate] = useState(null);
 
-  // Show the skeleton whenever a forecast is loading, including city changes.
   const data = status === 'success' ? weather : null;
 
-  // Fall back to the first day when the stored date isn't in the new forecast.
   const activeDate = data?.daily.some((day) => day.date === selectedDate) ? selectedDate : data?.daily[0].date;
 
   return (

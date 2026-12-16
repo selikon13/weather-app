@@ -32,7 +32,6 @@ export function isSystem(units, system) {
   return Object.keys(system).every((key) => units[key] === system[key]);
 }
 
-// Inputs are always metric: °C, km/h, mm.
 export function formatTemperature(celsius, unit) {
   const value = unit === 'fahrenheit' ? (celsius * 9) / 5 + 32 : celsius;
   return `${Math.round(value) || 0}°`;

@@ -8,7 +8,6 @@ import styles from './HourlyForecast.module.css';
 const SKELETON_HOURS = 8;
 const UPCOMING_HOURS = 24;
 
-// Today shows the next 24 hours (running into tomorrow); other days show their own 24 hours.
 function getVisibleHours(hours, days, selectedDate, currentTime) {
   if (selectedDate === days[0].date) {
     const currentHour = `${currentTime.slice(0, 13)}:00`;
@@ -37,7 +36,6 @@ export default function HourlyForecast({ hours, days, selectedDate, currentTime,
           ))}
         </ul>
       ) : (
-        // Focusable so keyboard users can scroll the list.
         <ul className={styles.list} tabIndex={0} aria-label="Hourly temperatures">
           {visibleHours.map((hour, index) => {
             const icon = getWeatherIcon(hour.weatherCode);

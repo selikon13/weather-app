@@ -16,7 +16,6 @@ async function getJson(url, signal) {
   return response.json();
 }
 
-// Returns up to `count` matching places, or an empty array when nothing matches.
 export async function searchLocations(query, { count = 5, signal } = {}) {
   const params = new URLSearchParams({
     name: query,
@@ -50,12 +49,9 @@ export async function fetchForecast(location, { signal } = {}) {
   return toWeather(data, location);
 }
 
-// Times come back in the location's local time without an offset
-// ("2025-08-05T15:00"), so they are parsed as wall-clock times.
 function toWeather(data, location) {
   const { current, daily, hourly } = data;
 
-  // Values stay in metric (°C, km/h, mm) and unrounded; display code converts them.
   return {
     location: {
       ...location,
