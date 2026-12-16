@@ -17,7 +17,7 @@ A responsive weather app built with React and the free [Open-Meteo API](https://
 7. **Remembers your choices**: the last city and your units are saved in `localStorage`. Berlin is shown on the first visit
 8. **Loading, "no results" and error states**, with a Retry button if the API is down
 9. **Fully responsive**, from 320px to large screens
-10.**Keyboard friendly**: arrow keys in menus and suggestions, Escape to close, visible focus styles
+10. **Keyboard friendly**: arrow keys in menus and suggestions, Escape to close, visible focus styles
 
 ## Installation and configuration
 
